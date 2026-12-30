@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R Divya | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #100e0b;
+    color: #f5eee2;
+}
+
+/* NAVBAR */
+nav {
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #18140f;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #8e6c35;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #d8b36a;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #eee3d0;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    color: #e5bd70;
+}
+
+/* COMMON SECTION */
+section {
+    padding: 90px 10%;
+    min-height: 80vh;
+}
+
+.section-title {
+    text-align: center;
+    color: #dfb96d;
+    font-size: 34px;
+    margin-bottom: 45px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #b9a98f;
+    margin-top: -30px;
+    margin-bottom: 35px;
+}
+
+/* HOME */
+.home {
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.home-content {
+    max-width: 650px;
+}
+
+.home-content h1 {
+    font-size: 55px;
+    color: #e5bd70;
+    margin-bottom: 12px;
+}
+
+.home-content h3 {
+    font-size: 23px;
+    color: #d5c4a5;
+    margin-bottom: 25px;
+}
+
+.home-content h2 {
+    font-size: 27px;
+    color: #dfb96d;
+    margin-bottom: 15px;
+}
+
+.home-content p {
+    color: #c9bda9;
+    font-size: 16px;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+.profile {
+    width: 290px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 48% 48% 15% 15%;
+    border: 4px solid #c69b50;
+    box-shadow: 0 0 30px rgba(198,155,80,0.25);
+}
+
+/* EDUCATION */
+.education {
+    background: #17130e;
+}
+
+.education-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: #211b13;
+    padding: 30px 25px;
+    border: 1px solid #806236;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: #e5bd70;
+    box-shadow: 0 5px 22px rgba(207,165,91,0.15);
+}
+
+.card h3 {
+    color: #e5bd70;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #c9bda9;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* FOCUS AREAS */
+.focus-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.focus-card {
+    text-align: center;
+    background: #211b13;
+    padding: 35px 15px;
+    border: 1px solid #806236;
+    border-radius: 12px;
+}
+
+.focus-card h3 {
+    color: #e5bd70;
+    font-size: 19px;
+}
+
+/* CERTIFICATES */
+.certificates {
+    background: #17130e;
+}
+
+.certificate-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.certificate-card {
+    background: #211b13;
+    padding: 15px;
+    border: 1px solid #806236;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.certificate-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+    background: #f5f0e8;
+    border-radius: 7px;
+}
+
+.certificate-card h3 {
+    color: #e5bd70;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+/* COURSE COMPLETION */
+.course-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.course-card {
+    background: #211b13;
+    border: 1px solid #806236;
+    padding: 30px 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.course-card h3 {
+    color: #e5bd70;
+    margin-bottom: 12px;
+}
+
+.course-card p {
+    color: #c9bda9;
+}
+
+/* FOOTER */
+footer {
+    background: #18140f;
+    text-align: center;
+    padding: 25px;
+    color: #b9a98f;
+    border-top: 1px solid #806236;
+}
+
+/* GO TO TOP */
+#topBtn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    display: none;
+    background: #c69b50;
+    color: #100e0b;
+    border: none;
+    padding: 13px 17px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#topBtn:hover {
+    background: #f0cf8b;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .education-container,
+    .focus-container,
+    .certificate-container,
+    .course-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .home-content h1 {
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 650px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 13px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav ul li a {
+        font-size: 13px;
+    }
+
+    .home {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 55px;
+    }
+
+    .home-content p {
+        text-align: left;
+    }
+
+    .profile {
+        width: 220px;
+        height: 260px;
+    }
+
+    .home-content h1 {
+        font-size: 38px;
+    }
+
+    .education-container,
+    .focus-container,
+    .certificate-container,
+    .course-container {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">R. Divya</div>
+
+    <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#focus">Focus Areas</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#courses">Courses</a></li>
+    </ul>
+</nav>
+
+<!-- HOME / ABOUT -->
+<section class="home" id="home">
+
+    <div class="home-content">
+        <h1>R. Divya.</h1>
+
+        <h3>B.E. CSE (Cyber Security) Student</h3>
+
+        <h2>About Me</h2>
+
+        <p>
+            I am a passionate and motivated individual with a strong
+            interest in technology and innovation. I enjoy exploring
+            new technologies, developing my technical skills, and
+            learning through practical experiences. I am always eager
+            to embrace new challenges, enhance my knowledge, and grow
+            both personally and professionally. My goal is to create
+            meaningful solutions through creativity, continuous
+            learning, and dedication.
+        </p>
+    </div>
+
+    <img src="profile.jpg" alt="Divya Profile" class="profile">
+
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+
+    <h2 class="section-title">Education</h2>
+
+    <div class="education-container">
+
+        <div class="card">
+            <h3>B.E. CSE (Cyber Security)</h3>
+            <p>
+                Aalim Muhammed Salegh College of Engineering<br>
+                Chennai<br>
+                2025 - 2029
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>12th Standard</h3>
+            <p>
+                Sethu Bhaskara Matriculation Higher Secondary School<br>
+                Pudur, Ambattur<br>
+                2023 - 2025
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>10th Standard</h3>
+            <p>
+                Perunthalaivar Kamarajar Government Girls Higher Secondary School<br>
+                Ambattur<br>
+                2023
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOCUS AREAS -->
+<section id="focus">
+
+    <h2 class="section-title">Focus Areas</h2>
+
+    <div class="focus-container">
+
+        <div class="focus-card">
+            <h3>Cyber Security</h3>
+        </div>
+
+        <div class="focus-card">
+            <h3>Programming</h3>
+        </div>
+
+        <div class="focus-card">
+            <h3>Web Development</h3>
+        </div>
+
+        <div class="focus-card">
+            <h3>Ethical Hacking</h3>
+        </div>
+
+        <div class="focus-card">
+            <h3>Graphic Designing</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section class="certificates" id="certificates">
+
+    <h2 class="section-title">Certificates & Achievements</h2>
+
+    <div class="certificate-container">
+
+        <div class="certificate-card">
+            <img src="cert-ams-hackathon-2026.jpeg"
+                 alt="AMS Hackathon Certificate">
+            <h3>AMS Hackathon 2026</h3>
+        </div>
+
+        <div class="certificate-card">
+            <img src="cert-cyberstack-hacking.jpg"
+                 alt="Cyberstack Hacking Certificate">
+            <h3>Cyberstack Hacking</h3>
+        </div>
+
+        <div class="certificate-card">
+            <img src="cert-cyvesta-detect-reveal.jpg"
+                 alt="Cyvesta Detect Reveal Certificate">
+            <h3>Cyvesta Detect & Reveal</h3>
+        </div>
+
+        <div class="certificate-card">
+            <img src="cert-htb-forensics-2025.jpeg"
+                 alt="HTB Forensics Certificate">
+            <h3>HTB Forensics 2025</h3>
+        </div>
+
+        <div class="certificate-card">
+            <img src="cert-htb-wtf-2026.jpeg"
+                 alt="HTB WTF Certificate">
+            <h3>HTB WTF 2026</h3>
+        </div>
+
+        <div class="certificate-card">
+            <img src="cert-impacteers-design.jpg"
+                 alt="Impacteers Design Certificate">
+            <h3>Impacteers Design</h3>
+        </div>
+
+        <div class="certificate-card">
+            <img src="cert-vbyld-2027.jpeg"
+                 alt="VBYLD Certificate">
+            <h3>VBYLD 2027</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- COURSE COMPLETION -->
+<section id="courses">
+
+    <h2 class="section-title">Course Completion</h2>
+
+    <div class="course-container">
+
+        <div class="course-card">
+            <h3>Graphic Designing</h3>
+            <p>Completed</p>
+        </div>
+
+        <div class="course-card">
+            <h3>Ethical Hacking / VAC</h3>
+            <p>Completed</p>
+        </div>
+
+        <div class="course-card">
+            <h3>Web Development</h3>
+            <p>Ongoing</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 R. Divya | Personal Portfolio</p>
+</footer>
+
+<!-- GO TO TOP BUTTON -->
+<button id="topBtn" onclick="goToTop()">↑ Top</button>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// Select navbar links and sections
+const navLinks = document.querySelectorAll("nav a");
+const sections = document.querySelectorAll("section");
+
+// Active Navbar
+window.addEventListener("scroll", function () {
+
+    let current = "";
+
+    sections.forEach(section => {
+
+        const sectionTop = section.offsetTop - 150;
+
+        if (window.scrollY >= sectionTop) {
+            current = section.getAttribute("id");
+        }
+
+    });
+
+    navLinks.forEach(link => {
+
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+        }
+
+    });
+
+});
+
+// Get Top Button
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", function () {
+
+    if (window.scrollY > 300) {
+        topBtn.style.display = "block";
+    } else {
+        topBtn.style.display = "none";
+    }
+
+});
+
+// Go To Top Function
+function goToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+</script>
+
+</body>
+</html>
