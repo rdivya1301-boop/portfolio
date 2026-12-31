@@ -330,6 +330,173 @@ footer {
         font-size: 29px;
     }
 }
+
+/* ==================================
+   EXTRA CSS - NEW FEATURES
+================================== */
+
+/* RESUME BUTTON */
+
+.resume-link {
+    background: #c69b50;
+    color: #100e0b !important;
+    padding: 9px 15px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.resume-link:hover {
+    background: #f0cf8b;
+    transform: translateY(-3px);
+}
+
+/* CONTACT SECTION */
+
+#contact {
+    background: #17130e;
+    text-align: center;
+}
+
+.contact-container {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.contact-info,
+.contact-form {
+    background: #211b13;
+    border: 1px solid #806236;
+    padding: 30px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.contact-info:hover,
+.contact-form:hover {
+    border-color: #e5bd70;
+    box-shadow: 0 5px 22px rgba(207,165,91,0.15);
+}
+
+.contact-info h3,
+.contact-form h3 {
+    color: #e5bd70;
+    margin-bottom: 22px;
+}
+
+.contact-info a {
+    display: block;
+    color: #d5c4a5;
+    text-decoration: none;
+    margin: 22px 0;
+    overflow-wrap: anywhere;
+    transition: 0.3s;
+}
+
+.contact-info a:hover {
+    color: #e5bd70;
+    transform: translateX(5px);
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    background: #100e0b;
+    border: 1px solid #806236;
+    border-radius: 6px;
+    color: white;
+    font-family: inherit;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #e5bd70;
+}
+
+.contact-form textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.contact-form button {
+    width: 100%;
+    padding: 13px;
+    background: #c69b50;
+    color: #100e0b;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-form button:hover {
+    background: #f0cf8b;
+    transform: translateY(-3px);
+}
+
+/* SCROLL REVEAL ANIMATION */
+
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease,
+                transform 0.8s ease;
+}
+
+.scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* EXTRA HOVER TRANSITIONS */
+
+.focus-card,
+.certificate-card,
+.course-card {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.focus-card:hover,
+.certificate-card:hover,
+.course-card:hover {
+    transform: translateY(-7px);
+    border-color: #e5bd70;
+    box-shadow: 0 8px 25px rgba(207,165,91,0.18);
+}
+
+/* CONTACT RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .resume-link {
+        display: inline-block;
+    }
+
+}
+
+/* REDUCE ANIMATION IF REQUESTED BY DEVICE */
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
 </style>
 </head>
 
@@ -345,6 +512,21 @@ footer {
         <li><a href="#focus">Focus Areas</a></li>
         <li><a href="#certificates">Certificates</a></li>
         <li><a href="#courses">Courses</a></li>
+
+        
+
+        <li>
+            <a href="Divya_Resume_Signed.pdf"
+               class="resume-link"
+               download>
+               Resume ↓
+            </a>
+        </li>
+
+        <li>
+            <a href="#contact">Contact</a>
+        </li>
+
     </ul>
 </nav>
 
@@ -518,9 +700,84 @@ footer {
     </div>
 </section>
 
+<!-- EXTRA CONTACT SECTION -->
+
+<section id="contact">
+
+    <h2 class="section-title">Get In Touch</h2>
+
+    <p class="section-subtitle">
+        Let's connect and create something meaningful.
+    </p>
+
+    <div class="contact-container">
+
+        <!-- CONTACT INFORMATION -->
+
+        <div class="contact-info">
+
+            <h3>Contact Information</h3>
+
+            <a href="mailto:rdivya1301@gmail.com">
+                ✉ Email Me
+                <br>
+                rdivya1301@gmail.com
+            </a>
+
+            <a href="https://www.linkedin.com/in/divya-r-70169937b/"
+               target="_blank"
+               rel="noopener noreferrer">
+                ↗ LinkedIn Profile
+            </a>
+
+            <a href="https://github.com/rdivya1301-boop"
+               target="_blank"
+               rel="noopener noreferrer">
+                ↗ GitHub Profile
+            </a>
+
+        </div>
+
+        <!-- CONTACT FORM -->
+
+        <div class="contact-form">
+
+            <h3>Send a Message</h3>
+
+            <form id="portfolioContactForm">
+
+                <input
+                    type="text"
+                    id="visitorName"
+                    placeholder="Your Name"
+                    required>
+
+                <input
+                    type="email"
+                    id="visitorEmail"
+                    placeholder="Your Email"
+                    required>
+
+                <textarea
+                    id="visitorMessage"
+                    placeholder="Your Message"
+                    required></textarea>
+
+                <button type="submit">
+                    Send Message →
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
 <!-- FOOTER -->
 <footer>
-    <p>© 2026 R. Divya | Personal Portfolio</p>
+    <p>© 2026 R Divya | Personal Portfolio</p>
 </footer>
 
 <!-- GO TO TOP BUTTON -->
@@ -580,6 +837,73 @@ function goToTop() {
         behavior: "smooth"
     });
 }
+
+//  SCROLL REVEAL ANIMATION
+
+const revealElements = document.querySelectorAll(
+    "#education, #focus, #certificates, #courses, " +
+    ".card, .focus-card, .certificate-card, .course-card, #contact"
+);
+
+revealElements.forEach(element => {
+    element.classList.add("scroll-reveal");
+});
+
+const revealObserver = new IntersectionObserver(
+    function(entries) {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                revealObserver.unobserve(entry.target);
+
+            }
+
+        });
+
+    },
+    {
+        threshold: 0.12
+    }
+);
+
+revealElements.forEach(element => {
+    revealObserver.observe(element);
+});
+
+
+// 2. CONTACT FORM EMAIL FUNCTION
+
+document.getElementById("portfolioContactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("visitorName").value;
+
+    const email = document.getElementById("visitorEmail").value;
+
+    const message = document.getElementById("visitorMessage").value;
+
+    const subject = encodeURIComponent(
+        "Portfolio Contact Message"
+    );
+
+    const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\nMessage: " + message
+    );
+
+    window.location.href =
+        "mailto:rdivya1301@gmail.com" +
+        "?subject=" + subject +
+        "&body=" + body;
+
+});
 
 </script>
 
